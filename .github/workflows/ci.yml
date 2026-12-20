@@ -1,5 +1,7 @@
 name: CI
 
+# Builds the universal Android APK and publishes it as a downloadable artifact.
+
 on:
   push:
     branches: [main, master]
