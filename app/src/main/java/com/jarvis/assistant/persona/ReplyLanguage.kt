@@ -9,13 +9,12 @@ import java.util.Locale
  */
 object ReplyLanguage {
 
-    /** One line for the model, given with every request. [speechLanguage] is "en" or "hi" (see Settings). */
+    /** One line for the model, given with every request.  */
     fun instruction(speechLanguage: String): String =
-        if (speechLanguage == "hi") {
-            "The user may speak Hindi or Hinglish. Understand it, but always answer in English, in Latin letters, " +
-                "because your voice speaks English only."
-        } else {
-            "Always answer in English, even when the request, the screen or earlier messages contain Hindi or another language."
+        when (speechLanguage) {
+            "es" -> "Responde siempre en español latinoamericano claro y natural. Comprende órdenes en español y conserva nombres propios y nombres de aplicaciones."
+            "hi" -> "The user may speak Hindi or Hinglish. Understand it and answer in Hindi or Hinglish."
+            else -> "Always answer in English."
         }
 
     /**
@@ -24,6 +23,7 @@ object ReplyLanguage {
      */
     fun recognizerTag(speechLanguage: String, phone: Locale = Locale.getDefault()): String = when {
         speechLanguage == "hi" -> "hi-IN"
+        speechLanguage == "es" -> "es-SV"
         else -> englishTag(phone)
     }
 
